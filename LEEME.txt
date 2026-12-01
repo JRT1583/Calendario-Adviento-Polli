@@ -1,0 +1,51 @@
+24 pequeñas razones para sonreír — Calendario de Adviento de Polli
+
+ARCHIVOS
+- index.html: estructura de la página.
+- styles.css: diseño y estilos.
+- script.js: calendario, sorpresas e interacciones.
+- img/: 15 fotografías y 1 ilustración.
+
+PARA ABRIR
+1. Descomprime el ZIP.
+2. Abre la carpeta 24-razones-para-sonreir en Visual Studio Code.
+3. Abre index.html en el navegador o utiliza Live Server.
+4. Para probar todos los días antes de diciembre, cambia temporalmente
+   `const modoPrueba = false;` por `const modoPrueba = true;` en script.js.
+5. Antes de compartirlo, vuelve a dejarlo en false.
+
+CALENDARIO
+- Los días se desbloquean del 1 al 24 de diciembre de 2026.
+- El calendario está configurado para usar la fecha real (`modoPrueba = false`).
+- Las sorpresas abiertas y los avances de las interacciones se guardan en el navegador mediante localStorage.
+- La fecha se controla en el navegador; no es un sistema de seguridad.
+- El progreso y los cupones/planes guardados se almacenan en el navegador donde
+  se abre el calendario. No se sincronizan entre dispositivos.
+
+INTERACCIONES QUE SÍ HACEN ALGO
+- La tarjeta para rascar se inicializa cuando el modal ya está visible, para evitar que el área táctil quede con tamaño cero.
+- Día 3: tarjeta para rascar con mouse o pantalla táctil; detecta el área realmente descubierta y conserva el resultado aunque cierres y vuelvas a abrir la sorpresa.
+- Día 5: talonario de planes que se pueden guardar y canjear en persona; los cupones guardados aparecen marcados al volver.
+- Día 6: cuestionario de tres preguntas con puntuación y resultado.
+- Día 10: misión para recrear una fotografía y marcarla como cumplida.
+- Día 14: rompecabezas de fotografía con contador de movimientos; la distribución inicial es resoluble, al completarlo revela la foto completa y conserva el logro al volver a entrar.
+- Día 15: cupón de abrazo guardable.
+- Día 17: ruleta que propone un plan y permite guardarlo como pendiente; los planes guardados quedan visibles al volver a abrir el día.
+- Día 24: apertura animada de la sorpresa final con destellos; el descubrimiento queda guardado y se restaura al volver a abrirla.
+
+Las demás fechas conservan recuerdos, fotografías y contenido personal; se
+retiraron interacciones repetitivas que solo mostraban frases o cambiaban
+un botón sin aportar una experiencia real.
+
+FOTOGRAFÍAS
+- Se conservan 15 fotografías diferentes y una ilustración.
+- Cada recuerdo visual está asignado a un día, sin reutilizar fotografías
+  entre días.
+- Las imágenes se muestran completas, sin recortar rostros.
+- Polli es la amiga sin lentes; la amiga con lentes es quien prepara el calendario.
+- No se incluyen videos.
+
+PUBLICACIÓN
+Si publicas el calendario en GitHub Pages u otro hosting público, las
+fotografías también serán públicas. No incluyas imágenes que no quieras
+compartir públicamente.

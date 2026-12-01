@@ -1,0 +1,21 @@
+PUBLICAR EL CALENDARIO DE POLLI
+
+1. Entra a https://app.netlify.com/drop desde una computadora.
+2. Descomprime este ZIP. La carpeta debe contener index.html, styles.css,
+   script.js y la carpeta img.
+3. Arrastra ESA carpeta completa a la zona de carga de Netlify Drop.
+4. Espera a que termine la publicación. Netlify mostrará una dirección
+   terminada en netlify.app.
+5. Abre esa dirección en tu celular para comprobarla y envíasela a Polli
+   por WhatsApp. Ella podrá abrir el mismo enlace cada día.
+
+IMPORTANTE
+- El calendario está en modo real: solo se abre el día correspondiente
+  según la fecha local del dispositivo, del 1 al 24 de diciembre de 2026.
+- No cambies el nombre ni la ubicación de index.html, script.js, styles.css
+  ni de la carpeta img.
+- Las fotografías se publican junto con la página. Cualquier persona que
+  tenga el enlace podría verlas.
+- El progreso, cupones y avances se guardan en el navegador de cada celular.
+  No se sincronizan entre dispositivos. Polli debe volver a usar el mismo
+  navegador para conservar su avance.

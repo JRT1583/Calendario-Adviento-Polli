@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3eb">
+  <title>24 pequeñas razones para sonreír ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain"></div>
+
+  <section class="envelope-screen" id="envelope-screen">
+    <div class="intro-sparkle">✦　♡　✦</div>
+    <p class="small-kicker">UN DETALLITO PARA ALGUIEN MUY ESPECIAL</p>
+    <button class="envelope-button" id="open-envelope" aria-label="Abrir la carta">
+      <span class="envelope">
+        <span class="envelope-back"></span>
+        <span class="letter">
+          <span class="letter-heart">♡</span>
+          <span class="letter-lines">para mi<br>Polli</span>
+        </span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-front"></span>
+        <span class="seal">P</span>
+      </span>
+    </button>
+    <h1>Hay algo para ti, Polli...</h1>
+    <p class="envelope-note">Ábrelo cuando quieras regalarte una sonrisa.</p>
+    <span class="handwritten">con cariño, tu pollo ♡</span>
+  </section>
+
+  <main class="main-container" id="main-container">
+    <header class="hero">
+      <div class="hero-topline"><span>UN REGALITO DE DICIEMBRE</span><span>2026 · VOL. 01</span></div>
+      <div class="hero-decoration left">✳</div>
+      <div class="hero-decoration right">♡</div>
+      <p class="eyebrow">PARA MI POLLI</p>
+      <h1>24 pequeñas<br><em>razones</em> para sonreír</h1>
+      <p class="hero-subtitle">Un diciembre, 24 sorpresas y un montón de cariño guardado aquí.</p>
+      <div class="hero-stamp">HECHO<br>CON AMOR <span>♡</span></div>
+      <div class="hero-chick">🐥</div>
+    </header>
+
+    <section class="intro-note">
+      <span class="tape"></span>
+      <p class="handwritten">Holaaa, Polli...</p>
+      <p>Te hice este pequeño calendario para que cada día encuentres un recuerdo, una tontería, una palabra bonita o una razón para sonreír. No tienes que abrirlos todos de golpe: hay una sorpresa esperándote cada día.</p>
+      <span class="note-signature">P. D. Sí, esto es cursi. Y sí, lo hice con toda la intención. ♡</span>
+    </section>
+
+    <section class="progress-section">
+      <div class="progress-heading">
+        <div><span class="section-kicker">NUESTRO DICIEMBRE</span><h2>Pequeños momentos, uno por día</h2></div>
+        <span class="progress-count" id="progress-text">0 / 24</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="progress-note" id="progress-note">Tu colección de sonrisas está por comenzar.</p>
+    </section>
+
+    <section class="calendar-section">
+      <div class="calendar-heading">
+        <span class="handwritten">abre una ventanita...</span>
+        <span class="tiny-label">DEL 01 AL 24 · DICIEMBRE</span>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-flower">✿</span>
+      <p>Una amistad como la nuestra merece sus propios días especiales.</p>
+      <span class="handwritten">siempre tu mejor amiguita ♡</span>
+      <small>24 PEQUEÑAS RAZONES PARA SONREÍR · 2026</small>
+    </footer>
+  </main>
+
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <article class="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+      <div class="modal-top"><span id="modal-day">DÍA 01</span><span>♡</span></div>
+      <div class="modal-icon" id="modal-icon">✿</div>
+      <p class="modal-type" id="modal-type">UN RECUERDO</p>
+      <h2 id="modal-title"></h2>
+      <div class="modal-content" id="modal-content"></div>
+      <p class="modal-bottom">guardadito para ti, Polli ♡</p>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

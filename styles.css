@@ -1,0 +1,230 @@
+*{box-sizing:border-box}
+:root{--cream:#f8f3eb;--paper:#fffdf8;--pink:#d9a8a7;--rose:#ad7378;--wine:#633d4b;--sage:#a8b49c;--ink:#51434a;--muted:#927e7e;--line:#eadfd7}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+.paper-grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+button{font:inherit}
+.envelope-screen{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 42%,#fffaf5 0,#f8f0e8 55%,#eee1d9 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s,visibility .8s}
+.envelope-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-sparkle{color:var(--rose);letter-spacing:8px;margin-bottom:18px;font-size:19px}
+.small-kicker,.eyebrow,.section-kicker,.tiny-label{font-size:10px;letter-spacing:2.2px;font-weight:700;color:var(--rose)}
+.envelope-button{border:0;background:none;padding:10px;cursor:pointer;perspective:900px}
+.envelope{width:230px;height:155px;display:block;position:relative;filter:drop-shadow(0 18px 18px #7d586326);transition:transform .3s}
+.envelope-button:hover .envelope{transform:translateY(-6px) rotate(-2deg)}
+.envelope-back{position:absolute;inset:0;background:#c98f91;border-radius:8px}
+.letter{position:absolute;z-index:1;left:17px;right:17px;top:7px;height:130px;background:#fffaf1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine);font-family:"Caveat";font-size:29px;line-height:.85;transition:transform .8s .15s}
+.letter-heart{font-family:serif;font-size:22px;margin-bottom:8px;color:var(--rose)}
+.envelope-flap{position:absolute;z-index:4;inset:0;background:#d9a8a7;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s}
+.envelope-front{position:absolute;z-index:3;inset:0;background:#c98f91;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+.seal{position:absolute;z-index:5;left:calc(50% - 17px);top:65px;width:34px;height:34px;border-radius:50%;background:var(--wine);color:#fff4ec;display:grid;place-items:center;font-family:"Playfair Display";font-size:16px}
+.envelope-screen.opening .envelope-flap{transform:rotateX(180deg);z-index:0}
+.envelope-screen.opening .letter{transform:translateY(-90px)}
+.envelope-screen h1{font:600 27px "Playfair Display";color:var(--wine);margin:22px 0 6px}
+.envelope-note{font-size:13px;color:var(--muted)}
+.handwritten{font:600 24px "Caveat";color:var(--rose)}
+.envelope-screen .handwritten{margin-top:12px}
+.main-container{max-width:900px;margin:auto;padding:30px 26px 60px;opacity:0;transform:translateY(15px);transition:opacity .8s,transform .8s}
+.main-container.visible{opacity:1;transform:none}
+.hero{position:relative;overflow:hidden;min-height:390px;padding:28px 48px 38px;background:#f1e4dc;border:1px solid #e9d8d0;text-align:center}
+.hero-topline{display:flex;justify-content:space-between;color:#a17d7d;font-size:9px;letter-spacing:1.6px;font-weight:700}
+.eyebrow{margin:54px 0 12px}
+.hero h1{font:500 clamp(43px,7vw,68px)/.98 "Playfair Display";letter-spacing:-2px;color:var(--wine);margin:0}
+.hero h1 em{color:var(--rose);font-weight:500}
+.hero-subtitle{font-size:13px;line-height:1.7;color:#806d70;max-width:390px;margin:19px auto 0}
+.hero-decoration{position:absolute;color:#c18c8d;font-size:43px;opacity:.7}
+.hero-decoration.left{left:9%;top:43%}.hero-decoration.right{right:10%;top:25%;font-size:52px}
+.hero-stamp{position:absolute;right:8%;bottom:32px;border:1px solid #bd9291;border-radius:50%;width:72px;height:72px;display:grid;align-content:center;font-size:8px;line-height:1.4;letter-spacing:1px;color:#a87579;transform:rotate(12deg)}
+.hero-stamp span{font-size:15px}
+.hero-chick{position:absolute;left:10%;bottom:30px;font-size:30px;transform:rotate(-12deg)}
+.intro-note{position:relative;background:var(--paper);max-width:640px;margin:34px auto 55px;padding:28px 34px 24px;box-shadow:0 8px 25px #6e4c3b0d;transform:rotate(-.5deg);border:1px solid #f0e8df}
+.tape{position:absolute;width:88px;height:22px;background:#d8b5a77d;top:-10px;left:calc(50% - 44px);transform:rotate(-2deg)}
+.intro-note .handwritten{font-size:27px;margin:0 0 6px}
+.intro-note p:not(.handwritten){font-size:13px;line-height:1.9;color:#75666a;margin:0}
+.note-signature{display:block;text-align:right;font:500 19px "Caveat";color:var(--rose);margin-top:13px}
+.progress-section{margin:0 0 34px}
+.progress-heading{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.progress-heading h2{font:500 24px "Playfair Display";color:var(--wine);margin:7px 0 0}
+.progress-count{font:600 14px "DM Sans";color:var(--rose);white-space:nowrap}
+.progress-track{height:7px;border-radius:20px;background:#eadfd8;margin-top:17px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#c98f91,#a8b49c);border-radius:20px;transition:width .4s}
+.progress-note{font-size:11px;color:var(--muted);margin:9px 0}
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.calendar-heading .handwritten{font-size:23px}
+.tiny-label{font-size:9px;color:#a28d89}
+.calendar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.day-card{position:relative;min-height:130px;border:1px solid #e8d9d1;background:#fffaf4;padding:14px 10px 12px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border .2s;overflow:hidden}
+.day-card:nth-child(3n){transform:rotate(.8deg)}.day-card:nth-child(4n){transform:rotate(-.7deg)}
+.day-card:not(.locked):hover{transform:translateY(-5px) rotate(0);box-shadow:0 10px 20px #79565b19;border-color:#d6a7a3}
+.day-card.locked{cursor:not-allowed;opacity:.72;background:#f1eae3}
+.day-number{font:500 32px "Playfair Display";color:var(--rose);display:block}
+.day-icon{font-size:20px;display:block;margin:4px 0}
+.day-label{font-size:9px;letter-spacing:1.1px;color:#8c7779;text-transform:uppercase}
+.day-card.opened:after{content:"✓";position:absolute;right:8px;top:6px;color:#8b9c80;font-size:12px}
+.day-card.locked .day-number{color:#b7a8a0}
+.day-card.locked .day-icon{filter:grayscale(1);opacity:.6}
+.day-card.today{border:1px solid #bd8589;box-shadow:0 0 0 3px #d9a8a72b}
+.footer{text-align:center;margin:58px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.footer-flower{font-size:23px;color:var(--rose)}
+.footer p{font:500 21px "Playfair Display";color:var(--wine);margin:8px 0}
+.footer .handwritten{display:block;margin:8px 0 20px}
+.footer small{font-size:8px;letter-spacing:1.8px;color:#a48f8a}
+.modal-overlay{position:fixed;inset:0;z-index:30;background:#35232bbd;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.25s;overflow-y:auto}
+.modal-overlay.show{opacity:1;visibility:visible}
+.surprise-modal{position:relative;background:#fffaf4;width:min(100%,500px);max-height:92vh;overflow-y:auto;padding:30px 34px 24px;text-align:center;border:1px solid #e8d8cf;box-shadow:0 20px 70px #1c101733;transform:translateY(15px) rotate(-.5deg);transition:.3s}
+.modal-overlay.show .surprise-modal{transform:none}
+.modal-close{position:absolute;right:13px;top:8px;border:0;background:none;font-size:28px;color:#997d7c;cursor:pointer}
+.modal-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#a77a7d;font-weight:700}
+.modal-icon{font-size:29px;margin:20px 0 8px}
+.modal-type{font-size:9px;letter-spacing:2px;color:#a77a7d;font-weight:700;margin:0}
+.surprise-modal h2{font:500 30px/1.15 "Playfair Display";color:var(--wine);margin:10px 0 16px}
+.modal-content{font-size:13px;line-height:1.85;color:#6e6064;text-align:left}
+.modal-content p{margin:0 0 12px}
+.modal-content .handwritten{font-size:23px;text-align:center;line-height:1.2}
+.modal-bottom{font:500 19px "Caveat";color:var(--rose);margin:22px 0 0}
+.photo-frame{background:white;padding:10px 10px 35px;box-shadow:0 5px 18px #57404720;margin:17px auto;max-width:310px;transform:rotate(-1deg);border:1px solid #eee6df}
+.photo-frame img{display:block;width:100%;max-height:390px;height:auto;object-fit:contain;object-position:center center;background:#f3eee8}
+.photo-caption{font:500 20px "Caveat";color:#78656a;margin:9px 0 -22px}
+.photo-frame.wide{max-width:100%;padding-bottom:30px}
+.photo-frame.wide img{max-height:250px;object-fit:contain;background:#f3eee8}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.photo-pair .photo-frame{margin:0;min-width:0;padding:7px 7px 28px}
+.photo-pair img{width:100%;height:160px;object-fit:cover}
+.photo-pair .photo-caption{font-size:16px}
+@media(max-width:650px){.main-container{padding:14px 14px 42px}.hero{min-height:350px;padding:22px 20px 30px}.eyebrow{margin-top:55px}.hero h1{font-size:clamp(40px,11vw,58px)}.hero-subtitle{font-size:12px;max-width:280px}.hero-decoration.left{left:4%;font-size:30px}.hero-decoration.right{right:5%;font-size:40px}.hero-stamp{right:5%;bottom:20px;width:59px;height:59px;font-size:7px}.hero-chick{left:6%;bottom:20px;font-size:25px}.intro-note{margin:28px 5px 45px;padding:25px 22px 22px}.progress-heading h2{font-size:21px}.calendar-grid{grid-template-columns:repeat(3,1fr);gap:9px}.day-card{min-height:112px;padding:12px 6px}.day-number{font-size:29px}.day-label{font-size:8px}.calendar-heading .handwritten{font-size:21px}.tiny-label{font-size:7px}.surprise-modal{padding:27px 22px 22px}.surprise-modal h2{font-size:27px}}
+@media(max-width:360px){.calendar-grid{gap:7px}.day-card{min-height:104px}.day-label{letter-spacing:.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Fotografías completas para evitar recortar rostros. */
+.photo-frame{width:fit-content;max-width:min(100%,390px)}
+.photo-frame img{max-width:100%;margin:0 auto}
+.illustration-frame img{max-height:430px}
+
+
+/* EXPERIENCIAS INTERACTIVAS · POLLI */
+.mini-experience{margin:22px 0;padding:20px;border:1px solid rgba(137,91,112,.18);border-radius:20px;background:linear-gradient(145deg,#fffaf7,#f8edf0);text-align:center;box-shadow:0 8px 24px rgba(92,55,70,.06)}
+.experience-kicker{display:block;margin-bottom:12px;color:#986b7d;font-size:.68rem;font-weight:800;letter-spacing:.17em}
+.mini-experience p{line-height:1.65}
+.surprise-action,.choice-button,.timeline-mini button,.secret-phrases button{border:1px solid #c99cac;border-radius:999px;background:#fff;color:#704b5c;padding:11px 17px;font:inherit;font-size:.88rem;cursor:pointer;transition:.2s}
+.surprise-action:hover,.choice-button:hover,.timeline-mini button:hover,.secret-phrases button:hover{background:#f1dfe5;transform:translateY(-1px)}
+.surprise-action:disabled{opacity:.6;cursor:default}
+.tiny-note{font-size:.76rem;color:#987e89}
+.vip-pass{max-width:330px;margin:10px auto;padding:22px 15px;border:1px dashed #b98598;border-radius:16px;background:#fff;color:#754d60;display:grid;gap:8px;transform:rotate(-1deg)}
+.vip-pass>span{font-size:1.6rem}.vip-pass strong{letter-spacing:.13em;font-size:.9rem}.vip-pass small{font-size:.75rem}.vip-pass b{font-size:.72rem;letter-spacing:.1em}
+.flip-memory{width:100%;min-height:140px;border:0;border-radius:17px;padding:18px;background:#ead5dc;color:#754d60;font:inherit;cursor:pointer;perspective:700px}
+.flip-memory span{display:grid;place-content:center;min-height:105px;transition:.3s}
+.flip-memory .flip-back{display:none;background:#fff8f5;border-radius:12px;padding:16px;line-height:1.6}
+.flip-memory.flipped .flip-front{display:none}.flip-memory.flipped .flip-back{display:grid}
+.scratch-card{position:relative;width:100%;min-height:145px;border:0;border-radius:16px;overflow:hidden;background:#e7c8d3;color:#754d60;font:inherit;cursor:pointer}
+.scratch-cover,.scratch-reveal{display:grid;place-content:center;gap:5px;min-height:145px;padding:15px}
+.scratch-cover{font-size:1.3rem;letter-spacing:.12em}.scratch-cover small{font-size:.7rem;letter-spacing:0}
+.scratch-reveal{display:none;background:#fff9f6;font-weight:700;line-height:1.9}
+.scratch-card.scratched .scratch-cover{display:none}.scratch-card.scratched .scratch-reveal{display:grid}
+.coupon-list,.envelope-grid,.vending-grid,.gift-grid,.mood-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.coupon-ticket{display:grid;gap:7px;text-align:left;padding:14px;border:1px dashed #b98598;border-radius:12px;background:#fff;color:#704b5c;cursor:pointer}
+.coupon-ticket span,.coupon-ticket small{font-size:.62rem;letter-spacing:.08em}.coupon-ticket b{font-size:.88rem}
+.coupon-ticket.coupon-saved{background:#ead5dc;border-style:solid}
+.saved-coupons{font-size:.82rem;color:#80586a}
+.choice-list{display:grid;gap:8px}.choice-button{border-radius:12px;text-align:left}
+.choice-button.selected{background:#e7c8d3;border-color:#a56f83}
+.interaction-result{min-height:25px;margin:14px 0 0;color:#80586a;font-weight:600}
+.tiny-envelope{display:grid;gap:5px;place-items:center;min-height:90px;border:1px solid #d8b8c4;border-radius:12px;background:#fff8f6;color:#754d60;cursor:pointer;padding:10px}
+.tiny-envelope span{font-size:1.5rem}.tiny-envelope small{font-size:.65rem}.tiny-envelope b{font-size:.75rem}
+.tiny-envelope.opened{background:#ead5dc}
+.camera-flash{display:grid;place-items:center;margin:0 auto 12px;width:76px;height:76px;border-radius:50%;background:#fff;color:#a56f83;font-size:1.5rem;box-shadow:0 0 0 9px #f0dfe5}
+.flash-active .camera-flash{background:#f4dce5}
+.mood-button,.vending-button{display:grid;gap:5px;place-items:center;padding:13px 7px;border:1px solid #dfc4cd;border-radius:14px;background:#fff;color:#754d60;font:inherit;cursor:pointer}
+.mood-button span,.vending-button span{font-size:1.5rem}.mood-button{font-size:.78rem}
+.mission-card{text-align:left}.mission-check{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#fff;color:#754d60}
+.mission-check input{width:19px;height:19px;accent-color:#a56f83}
+.timeline-mini{display:grid;gap:9px}.timeline-mini button{border-radius:12px;text-align:left}
+.stars-row{display:flex;justify-content:space-around;gap:8px}.stars-row button{border:0;background:transparent;color:#b98598;font-size:2.2rem;cursor:pointer}.stars-row button.star-open{color:#8d526d;transform:scale(1.2)}
+.puzzle-row{display:flex;justify-content:center;gap:9px;margin:16px}.puzzle-piece{width:62px;height:62px;border:1px solid #c99cac;border-radius:13px;background:#fff;color:#80586a;font-size:1.4rem;font-weight:800;cursor:pointer}
+.hug-seal{font-size:2.5rem;margin-bottom:8px}
+.roulette-result{margin:12px auto;padding:20px;border-radius:14px;background:#fff;color:#80586a;font-weight:700;min-height:65px;display:grid;place-items:center}
+.gift-button{display:grid;gap:6px;min-height:120px;padding:13px;border:1px solid #d8b8c4;border-radius:14px;background:#fff;color:#754d60;cursor:pointer}
+.gift-button span{font-size:1.6rem}.gift-button small{font-size:.68rem}.gift-button em{display:none;font-size:.76rem;line-height:1.5;font-style:normal}
+.gift-button.gift-open{background:#ead5dc}.gift-button.gift-open em{display:block}.gift-button.gift-open small{display:none}
+.vip-card{background:#f4e7e9;border:1px dashed #a56f83;color:#754d60}.vip-card>span{letter-spacing:.2em;font-size:.75rem}.vip-card small{font-size:.65rem;letter-spacing:.08em}
+.order-list{display:grid;gap:8px}.order-list button,.secret-phrases button{padding:12px;border:1px solid #d8b8c4;border-radius:12px;background:#fff;color:#754d60;font:inherit;cursor:pointer}
+.secret-phrases{display:grid;gap:8px}.secret-phrases button.revealed{background:#ead5dc}
+.final-box-button{display:grid;place-items:center;gap:8px;width:100%;min-height:130px;border:1px dashed #b98598;border-radius:17px;background:#fff;color:#80586a;font-size:2rem;cursor:pointer}
+.final-box-button b{font-size:.8rem;letter-spacing:.1em}.final-box-button.opened{background:#ead5dc}
+.finale-message{font-weight:700;color:#80586a}
+@media(max-width:480px){.mini-experience{padding:15px;margin:17px 0}.coupon-list,.envelope-grid,.vending-grid,.gift-grid,.mood-buttons{gap:8px}.coupon-ticket{padding:11px}.puzzle-piece{width:55px;height:55px}}
+
+
+/* Experiencias interactivas: controles grandes y cómodos en móvil */
+.mini-experience{margin:18px 0 4px;padding:18px;background:#f7eee8;border:1px solid #eadbd2;border-radius:3px;text-align:center}
+.experience-kicker{display:block;margin-bottom:12px;color:#a16f75;font-size:9px;font-weight:700;letter-spacing:1.8px}
+.mini-experience>p{font-size:12px;line-height:1.7}
+.surprise-action,.final-box-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:10px 4px 4px;padding:12px 18px;border:0;border-radius:2px;background:var(--wine);color:#fff9f2;font-size:11px;font-weight:700;letter-spacing:.4px;cursor:pointer;transition:transform .2s,opacity .2s}
+.surprise-action:hover,.final-box-button:hover{transform:translateY(-2px)}
+.surprise-action:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.secondary-action{background:#a8b49c;color:#263326}
+.scratch-area{position:relative;max-width:340px;height:190px;margin:16px auto 8px;border:8px solid #fffdf8;box-shadow:0 5px 18px #57404720;overflow:hidden;touch-action:none}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:20px;background:linear-gradient(145deg,#e8d4ca,#f8eee6);color:var(--wine)}
+.scratch-under strong{font-size:10px;letter-spacing:2px}
+.scratch-under span{font:600 22px "Caveat";line-height:1.2}
+.scratch-under small{font-size:10px;color:#8b7072}
+.scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .35s}
+.scratch-canvas.scratch-fading{opacity:.72}
+.scratch-canvas.scratch-done{opacity:0;pointer-events:none}
+.scratch-status,.puzzle-status{min-height:22px;color:var(--rose);font-size:11px!important}
+.coupon-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.coupon-ticket{position:relative;display:flex;flex-direction:column;gap:7px;min-height:115px;padding:13px 9px;border:1px dashed #bd9291;background:#fffaf4;color:var(--wine);text-align:center;cursor:pointer}
+.coupon-ticket span,.coupon-ticket small{font-size:8px;letter-spacing:1px;color:#a17d7d}
+.coupon-ticket b{font:600 18px "Caveat";line-height:1.1}
+.coupon-ticket em{font-size:9px;font-style:normal;color:#a16f75}
+.coupon-ticket.coupon-saved{background:#e9eee5;border-style:solid;border-color:#a8b49c}
+.saved-coupons{color:#6f8568!important;font-weight:600}
+.quiz-progress{margin:12px 0;color:#a16f75;font-size:10px;font-weight:700;letter-spacing:1px}
+.quiz-experience h3,.mission-card h3,.hug-coupon h3{font:500 22px "Playfair Display";color:var(--wine);line-height:1.25}
+.choice-list{display:grid;gap:8px;margin:15px 0}
+.choice-button{padding:12px 13px;border:1px solid #e5d4cb;background:#fffaf4;color:#67545a;font-size:11px;line-height:1.5;text-align:left;cursor:pointer}
+.choice-button:disabled{cursor:default;opacity:.8}
+.choice-button.correct-choice{border-color:#9baa8f;background:#eaf0e5}
+.choice-button.wrong-choice{border-color:#c78e91;background:#f5e8e6}
+.quiz-score{font:600 46px "Playfair Display";color:var(--rose);margin:10px}
+.mission-check{display:flex;align-items:flex-start;gap:10px;margin:18px auto 8px;max-width:310px;padding:13px;background:#fffaf4;border:1px solid #e8d9d1;text-align:left;font-size:11px;line-height:1.5}
+.mission-check input{width:18px;height:18px;accent-color:#8b9c80;flex-shrink:0}
+.photo-puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(100%,330px);aspect-ratio:1;margin:16px auto;background:#fff;padding:5px;box-shadow:0 5px 18px #57404720}
+.puzzle-tile{min-width:0;min-height:0;border:0;background-size:300% 300%;background-repeat:no-repeat;cursor:pointer;transition:filter .15s,outline .15s}
+.puzzle-tile.selected-tile{outline:3px solid #ad7378;outline-offset:-3px;filter:brightness(1.13)}
+.puzzle-complete{outline:3px solid #a8b49c}
+.hug-seal{font-size:42px;margin:4px 0 10px}
+.roulette-result{display:grid;place-items:center;min-height:105px;margin:14px 0;padding:16px;background:#fffaf4;border:1px dashed #c99a98;color:var(--wine);font:600 22px "Caveat";line-height:1.25}
+.final-gift{font-size:62px;margin:14px 0;animation:giftFloat 2.2s ease-in-out infinite}
+.final-box-button{width:100%;padding:15px;background:#7b4b5a;flex-direction:column}
+.final-box-button span{font-size:19px}
+.final-box-button.opened{background:#87977d}
+.finale-message{font:600 18px "Caveat";color:var(--wine);line-height:1.35}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:430px){.coupon-list{grid-template-columns:1fr}.coupon-ticket{min-height:90px}.scratch-area{height:175px}.mini-experience{padding:15px 12px}}
+
+.photo-pair img{height:auto;max-height:220px;object-fit:contain;background:#f3eee8}
+
+.saved-plan-list{margin-top:14px;padding:12px 14px;background:#fffaf4;border:1px solid #eadbd2;text-align:left;color:var(--wine);font-size:11px;line-height:1.7}
+.saved-plan-list:empty{display:none}
+.saved-plan-list strong{font-size:9px;letter-spacing:1.4px}
+.saved-plan-list ul{margin:7px 0 0;padding-left:18px}
+
+
+/* Pulido de la experiencia: rompecabezas y cierre navideño */
+.puzzle-meta{display:flex;justify-content:space-between;gap:10px;max-width:330px;margin:14px auto 8px;color:#9a7480;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.puzzle-tile{transition:background-position .18s ease,transform .18s ease,filter .18s ease}
+.puzzle-tile:disabled{cursor:default;opacity:1}
+.puzzle-tile.selected-tile{transform:scale(.94);outline:3px solid #ad7378;outline-offset:-3px;z-index:1}
+.puzzle-complete{animation:puzzleGlow .8s ease both}
+.puzzle-reveal{max-width:330px;margin:17px auto 0;padding:9px 9px 13px;background:#fff;box-shadow:0 8px 22px #57404720;transform:rotate(-1deg);animation:revealPhoto .55s cubic-bezier(.2,.8,.2,1) both}
+.puzzle-reveal[hidden]{display:none}
+.puzzle-reveal img{display:block;width:100%;max-height:390px;object-fit:contain;background:#f3eee8}
+.puzzle-reveal figcaption{padding:10px 5px 0;font:600 19px "Caveat";color:var(--rose);line-height:1.2}
+.final-burst{position:relative;height:0;z-index:2;pointer-events:none}
+.final-burst span{position:absolute;left:50%;top:-10px;opacity:0;color:#b98598;font-size:19px;transform:translate(-50%,-50%) scale(.2)}
+.final-burst.burst-active span{animation:burstOut .95s cubic-bezier(.15,.7,.25,1) both;animation-delay:calc(var(--i)*.025s)}
+.final-gift.gift-revealed{animation:giftReveal .8s cubic-bezier(.2,.8,.2,1) both}
+.final-box-button.opened{box-shadow:0 0 0 4px #a8b49c38,0 12px 25px #57404718}
+@keyframes burstOut{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + (var(--i) - 8)*13px),calc(-50% - 48px - var(--i)*4px)) scale(1.15) rotate(160deg)}}
+@keyframes giftReveal{0%{transform:scale(.6) rotate(-18deg)}55%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes revealPhoto{from{opacity:0;transform:translateY(12px) rotate(-4deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-1deg) scale(1)}}
+@keyframes puzzleGlow{0%{box-shadow:0 0 0 0 #a8b49c00}50%{box-shadow:0 0 0 8px #a8b49c55}100%{box-shadow:0 0 0 3px #a8b49c55}}
+@media(prefers-reduced-motion:reduce){.puzzle-reveal,.final-gift.gift-revealed,.final-burst.burst-active span,.puzzle-complete{animation:none!important}}
